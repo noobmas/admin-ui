@@ -9,114 +9,62 @@ import SettingSVG from "../../assets/icons/Settings.svg?react";
 import DetailSVG from "../../assets/icons/Icon.svg?react";
 import ChevronRightSVG from "../../assets/icons/chevrons-right.svg?react";
 import LogoutSVG from "../../assets/icons/Icon2.svg?react";
+import AdobeSVG from "../../Logo/Adobe.svg?react";
+import FigmaSVG from "../../Logo/Figma.svg?react";
+import FoodSVG from "../../Logo/Food.svg?react";
+import GamepadSVG from "../../Logo/gamepad-2.svg?react";
+import HouseSVG from "../../Logo/Housing.svg?react";
+import MovieSVG from "../../Logo/Movie.svg?react";
+import OtherSVG from "../../Logo/Others.svg?react";
+import ShoppingSVG from "../../Logo/Shopping.svg?react";
+import TransportSVG from "../../Logo/Trasnport.svg?react";
+import ArrowRightSVG from "../../Logo/arrow-right.svg?react";
+import ArrowDownSVG from "../../Logo/Downarrow.svg?react";
+import ArrowUpSVG from "../../Logo/Uparrow.svg?react";
+import MastercardSVG from "../../Logo/Mastercard-Logo.svg?react";
+import VisaSVG from "../../Logo/Visa_Logo.svg?react";
 
 const iconPropTypes = {
   size: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   color: PropTypes.string,
 };
 
-const Icon = {
-  Overview: ({ size = 24, color = "currentColor", ...props }) => (
-    <OverviewSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Transaction: ({ size = 24, color = "currentColor", ...props }) => (
-    <TransactionSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Balance: ({ size = 24, color = "currentColor", ...props }) => (
-    <BalanceSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Bill: ({ size = 24, color = "currentColor", ...props }) => (
-    <BillSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Expense: ({ size = 24, color = "currentColor", ...props }) => (
-    <ExpenseSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Goal: ({ size = 24, color = "currentColor", ...props }) => (
-    <GoalSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Setting: ({ size = 24, color = "currentColor", ...props }) => (
-    <SettingSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Detail: ({ size = 24, color = "currentColor", ...props }) => (
-    <DetailSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  ChevronRight: ({ size = 24, color = "currentColor", ...props }) => (
-    <ChevronRightSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
-  Logout: ({ size = 24, color = "currentColor", ...props }) => (
-    <LogoutSVG
-      width={size}
-      height={size}
-      color={color}
-      stroke={color}
-      {...props}
-    />
-  ),
+const createIcon = (SVG) => {
+  const IconComponent = ({ size = 24, color = "currentColor", ...props }) => (
+    <SVG width={size} height={size} color={color} stroke={color} {...props} />
+  );
+
+  IconComponent.displayName = "Icon";
+  IconComponent.propTypes = iconPropTypes;
+
+  return IconComponent;
 };
 
-Icon.Overview.propTypes = iconPropTypes;
-Icon.Transaction.propTypes = iconPropTypes;
-Icon.Balance.propTypes = iconPropTypes;
-Icon.Bill.propTypes = iconPropTypes;
-Icon.Expense.propTypes = iconPropTypes;
-Icon.Goal.propTypes = iconPropTypes;
-Icon.Setting.propTypes = iconPropTypes;
-Icon.Detail.propTypes = iconPropTypes;
-Icon.ChevronRight.propTypes = iconPropTypes;
-Icon.Logout.propTypes = iconPropTypes;
+const Icon = {
+  Overview: createIcon(OverviewSVG),
+  Transaction: createIcon(TransactionSVG),
+  Balance: createIcon(BalanceSVG),
+  Bill: createIcon(BillSVG),
+  Expense: createIcon(ExpenseSVG),
+  Goal: createIcon(GoalSVG),
+  Setting: createIcon(SettingSVG),
+  Detail: createIcon(DetailSVG),
+  ChevronRight: createIcon(ChevronRightSVG),
+  Logout: createIcon(LogoutSVG),
+  Adobe: createIcon(AdobeSVG),
+  Figma: createIcon(FigmaSVG),
+  Food: createIcon(FoodSVG),
+  Gamepad: createIcon(GamepadSVG),
+  House: createIcon(HouseSVG),
+  Movie: createIcon(MovieSVG),
+  Other: createIcon(OtherSVG),
+  Shopping: createIcon(ShoppingSVG),
+  Transport: createIcon(TransportSVG),
+  ArrowRight: createIcon(ArrowRightSVG),
+  ArrowDown: createIcon(ArrowDownSVG),
+  ArrowUp: createIcon(ArrowUpSVG),
+  Mastercard: createIcon(MastercardSVG),
+  Visa: createIcon(VisaSVG),
+};
 
 export default Icon;

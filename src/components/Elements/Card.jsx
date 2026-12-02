@@ -4,7 +4,7 @@ function Card(props) {
   const { title, link = false, desc } = props;
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="flex flex-col">
       <div className="flex justify-between items-center text-gray-02 mb-2">
         <div className="text-2xl">{title}</div> 
         {link && <div className="text-xs">View All</div>}

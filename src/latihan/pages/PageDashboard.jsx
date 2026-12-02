@@ -1,34 +1,35 @@
 import MainLayout from "../../components/Layouts/MainLayout";
-import Card from "../../components/Elements/Card";
+import CardBalance from "../../components/Fragments/CardBalance";
+import CardGoal from "../../components/Fragments/CardGoal";
+import CardUpcomingBill from "../../components/Fragments/CardUpcomingBill";
+import CardRecentTransaction from "../../components/Fragments/CardRecentTransaction";
+import CardStatistic from "../../components/Fragments/CardStatistic";
+import CardExpenseBreakdown from "../../components/Fragments/CardExpenseBreakdown";
+import { bills, expensesBreakdowns, transactions } from "../../data";
 
 function PageDashboard() {
-  const description =
-    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, autem porro asperiores numquam sed veritatis debitis beatae amet laboriosam fuga pariatur sapiente suscipit culpa facere voluptatem. Repellat asperiores doloribus earum!";
+  console.log("Transactions:", transactions);
 
   return (
     <MainLayout>
-      <div className="grid min-h-[calc(100vh-4rem)] grid-cols-1 gap-4 p-4 sm:grid-cols-12 sm:grid-rows-[repeat(3,minmax(0,1fr))]">
+      <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-12">
         <div className="sm:col-span-4">
-          <Card title="Total Balance" desc={description} />
+          <CardBalance />
         </div>
         <div className="sm:col-span-4">
-          <Card title="Goals" desc={description} />
+          <CardGoal />
         </div>
         <div className="sm:col-span-4">
-          <Card title="Upcoming Bill" link="/bills" desc={description} />
+          <CardUpcomingBill bills={bills} />
         </div>
         <div className="sm:col-span-4 sm:row-span-2">
-          <Card
-            title="Recent Transaction"
-            link="/transactions"
-            desc={description}
-          />
+          <CardRecentTransaction data={transactions} />
         </div>
         <div className="sm:col-span-8">
-          <Card title="Statistics" desc={description} />
+          <CardStatistic />
         </div>
         <div className="sm:col-span-8">
-          <Card title="Expenses Breakdown" desc={description} />
+          <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </div>
     </MainLayout>
