@@ -9,30 +9,36 @@ import SettingSVG from "../../assets/icons/Settings.svg?react";
 import DetailSVG from "../../assets/icons/Icon.svg?react";
 import ChevronRightSVG from "../../assets/icons/chevrons-right.svg?react";
 import LogoutSVG from "../../assets/icons/Icon2.svg?react";
-import AdobeSVG from "../../Logo/Adobe.svg?react";
-import FigmaSVG from "../../Logo/Figma.svg?react";
-import FoodSVG from "../../Logo/Food.svg?react";
-import GamepadSVG from "../../Logo/gamepad-2.svg?react";
-import HouseSVG from "../../Logo/Housing.svg?react";
-import MovieSVG from "../../Logo/Movie.svg?react";
-import OtherSVG from "../../Logo/Others.svg?react";
-import ShoppingSVG from "../../Logo/Shopping.svg?react";
-import TransportSVG from "../../Logo/Trasnport.svg?react";
-import ArrowRightSVG from "../../Logo/arrow-right.svg?react";
-import ArrowDownSVG from "../../Logo/Downarrow.svg?react";
-import ArrowUpSVG from "../../Logo/Uparrow.svg?react";
-import MastercardSVG from "../../Logo/Mastercard-Logo.svg?react";
-import VisaSVG from "../../Logo/Visa_Logo.svg?react";
+import AdobeSVG from "../../assets/icons/Adobe.svg?react";
+import FigmaSVG from "../../assets/icons/Figma.svg?react";
+import FoodSVG from "../../assets/icons/Food.svg?react";
+import GamepadSVG from "../../assets/icons/gamepad-2.svg?react";
+import HouseSVG from "../../assets/icons/Housing.svg?react";
+import MovieSVG from "../../assets/icons/Movie.svg?react";
+import OtherSVG from "../../assets/icons/Others.svg?react";
+import ShoppingSVG from "../../assets/icons/Shopping.svg?react";
+import TransportSVG from "../../assets/icons/Trasnport.svg?react";
+import ArrowRightSVG from "../../assets/icons/arrow-right.svg?react";
+import ArrowDownSVG from "../../assets/icons/Downarrow.svg?react";
+import ArrowUpSVG from "../../assets/icons/Uparrow.svg?react";
+import ArrowUpRightSVG from "../../assets/icons/arrow-up-right.svg?react";
+import EditSVG from "../../assets/icons/edit.svg?react";
+import MastercardSVG from "../../assets/icons/Mastercard-Logo.svg?react";
+import VisaSVG from "../../assets/icons/Visa_Logo.svg?react";
+import TargetSVG from "../../assets/icons/target.svg?react";
+import AwardSVG from "../../assets/icons/Award.svg?react";
 
 const iconPropTypes = {
   size: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   color: PropTypes.string,
 };
 
-const createIcon = (SVG) => {
-  const IconComponent = ({ size = 24, color = "currentColor", ...props }) => (
-    <SVG width={size} height={size} color={color} stroke={color} {...props} />
-  );
+const createIcon = (SVG, defaultSize = 24) => {
+  const IconComponent = ({
+    size = defaultSize,
+    color = "currentColor",
+    ...props
+  }) => <SVG width={size} height={size} color={color} stroke={color} {...props} />;
 
   IconComponent.displayName = "Icon";
   IconComponent.propTypes = iconPropTypes;
@@ -63,8 +69,12 @@ const Icon = {
   ArrowRight: createIcon(ArrowRightSVG),
   ArrowDown: createIcon(ArrowDownSVG),
   ArrowUp: createIcon(ArrowUpSVG),
-  Mastercard: createIcon(MastercardSVG),
-  Visa: createIcon(VisaSVG),
+  Edit: createIcon(EditSVG),
+  Mastercard: createIcon(MastercardSVG, 40),
+  Visa: createIcon(VisaSVG, 40),
+  Target: createIcon(TargetSVG),
+  Award: createIcon(AwardSVG),
+  ArrowUpRight: createIcon(ArrowUpRightSVG),
 };
 
 export default Icon;
