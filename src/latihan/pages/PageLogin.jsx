@@ -1,12 +1,12 @@
 import PropTypes from "prop-types";
-import TemplateCenter from "../templates/TemplateCenter";
+import AuthLayout from "../../components/Layouts/AuthLayout.jsx";
 import OrganismLoginPanel from "../organisms/OrganismLoginPanel";
 
 const PageLogin = ({ onRegister }) => {
   return (
-    <TemplateCenter>
+    <AuthLayout>
       <OrganismLoginPanel onRegister={onRegister} />
-    </TemplateCenter>
+    </AuthLayout>
   );
 };
 

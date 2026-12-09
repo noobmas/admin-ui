@@ -5,6 +5,7 @@ import PageDashboard from "./latihan/pages/PageDashboard.jsx";
 import PageLogin from "./latihan/pages/PageLogin.jsx";
 import PageRegister from "./latihan/pages/PageRegister.jsx";
 import BalancePage from "./latihan/pages/balance.jsx";
+import Parent from "./latihan/Parent.jsx";
 
 function LoginRoute() {
   const navigate = useNavigate();
@@ -44,6 +45,7 @@ function App() {
         { path: "/login", element: <LoginRoute /> },
         { path: "/register", element: <RegisterRoute /> },
         { path: "/balance", element: <BalancePage /> },
+        { path: "/context", element: <Parent /> },
         { path: "*", element: <ErrorPage /> },
       ]),
     [],

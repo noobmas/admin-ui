@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import Input from "./Input";
 
 function LabeledInput(props) {
@@ -13,5 +13,10 @@ function LabeledInput(props) {
     </>
   );
 }
+
+LabeledInput.propTypes = {
+  label: PropTypes.string.isRequired,
+  id: PropTypes.string.isRequired,
+};
 
 export default LabeledInput;

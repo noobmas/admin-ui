@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 function Logo(props) {
   const { variant = "primary" } = props;
@@ -21,5 +21,9 @@ function Logo(props) {
     </>
   );
 }
+
+Logo.propTypes = {
+  variant: PropTypes.oneOf(["primary", "secondary"]),
+};
 
 export default Logo;

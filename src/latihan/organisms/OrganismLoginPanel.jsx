@@ -1,34 +1,69 @@
 import PropTypes from "prop-types";
-import AtomCard from "../atoms/AtomCard";
 import AtomButton from "../atoms/AtomButton";
-import MoleculeFormField from "../molecules/MoleculeFormField";
 
 const OrganismLoginPanel = ({ onRegister }) => {
   return (
-    <AtomCard>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-primary">
-          Welcome back
-        </h1>
-
-        <p className="mt-2 text-sm text-neutral-400">
-          Masuk ke akun kamu untuk melanjutkan.
-        </p>
-      </div>
-
-      <form className="p-5">
-        <MoleculeFormField id="email" label="Email" type="email" />
-        <br />
-        <MoleculeFormField id="password" label="Password" type="password" />
-        <br />
-        <AtomButton type="submit" variant="primary">
+    <section className="mx-auto w-full max-w-sm text-defaultBlack">
+      <form className="space-y-3">
+        <div>
+          <label htmlFor="email" className="mb-1 block text-[10px]">
+            Email Address
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="hello@example.com"
+            autoComplete="email"
+            className="h-8 w-full rounded-md border border-gray-03 bg-transparent px-2 text-xs outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="password" className="mb-1 block text-[10px]">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="************"
+            autoComplete="current-password"
+            className="h-8 w-full rounded-md border border-gray-03 bg-transparent px-2 text-xs outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+          />
+        </div>
+        <label className="flex items-center gap-2 text-[10px] text-gray-01">
+          <input type="checkbox" name="remember" className="accent-primary" />
+          Keep me signed in
+        </label>
+        <AtomButton
+          type="submit"
+          variant="primary"
+          className="w-full py-2 text-xs"
+        >
           Login
         </AtomButton>
       </form>
-
-      <p className="mt-6 text-center text-xs text-neutral-500">
-        Dengan login, kamu menyetujui ketentuan layanan kami.
-      </p>
+      <div className="my-4 flex items-center gap-3 text-xs text-gray-03">
+        <span className="h-px flex-1 bg-gray-05" />
+        <span>or sign in with</span>
+        <span className="h-px flex-1 bg-gray-05" />
+      </div>
+      <button
+        type="button"
+        className="flex w-full items-center justify-center gap-3 rounded-md bg-gray-06 py-3 text-sm text-gray-01 transition-colors hover:bg-gray-05"
+      >
+        <span
+          className="bg-clip-text text-xl font-bold leading-none text-transparent"
+          style={{
+            backgroundImage:
+              "conic-gradient(from 45deg, #4285F4 0deg 90deg, #34A853 90deg 180deg, #FBBC05 180deg 270deg, #EA4335 270deg 360deg)",
+          }}
+          aria-hidden="true"
+        >
+          G
+        </span>
+        Continue with Google
+      </button>
       <div className="mt-4 text-center">
         <button
           type="button"
@@ -38,7 +73,7 @@ const OrganismLoginPanel = ({ onRegister }) => {
           Create an account
         </button>
       </div>
-    </AtomCard>
+    </section>
   );
 };
 

@@ -2,11 +2,11 @@ import PropTypes from "prop-types";
 import AtomCard from "../atoms/AtomCard";
 import AtomButton from "../atoms/AtomButton";
 import MoleculeFormField from "../molecules/MoleculeFormField";
-import TemplateCenter from "../templates/TemplateCenter";
+import AuthLayout from "../../components/Layouts/AuthLayout.jsx";
 
 const OrganismRegisterPanel = ({ onCancel }) => {
   return (
-    <TemplateCenter>
+    <AuthLayout>
       <AtomCard>
         <div className="mb-6">
           <h1 className="text-2xl font-bold tracking-tight text-primary">
@@ -39,7 +39,7 @@ const OrganismRegisterPanel = ({ onCancel }) => {
           Dengan mendaftar, kamu menyetujui ketentuan layanan kami.
         </p>
       </AtomCard>
-    </TemplateCenter>
+    </AuthLayout>
   );
 };
 
