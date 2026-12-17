@@ -3,9 +3,11 @@ import Logo from "../Elements/Logo.jsx";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import Icon from "../Elements/Icons.jsx";
 import Input from "../Elements/Input.jsx";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { ThemeContext } from "../../context/themeContext.jsx";
+import { AuthContext } from "../../context/authContext.jsx";
+import { logoutService } from "../../services/authService.jsx";
 
 const menu = [
   { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
@@ -22,6 +24,7 @@ const menu = [
   { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
 ];
 
+
 function MainLayout(props) {
   const { children } = props;
   const themes = [
@@ -32,6 +35,27 @@ function MainLayout(props) {
     { name: "theme-brown", bgcolor: "bg-[#8B4513]", color: "#8B4513" },
   ];
   const { theme, setTheme } = useContext(ThemeContext);
+  const { user, logout } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logoutService();
+      logout();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Gagal melakukan logout:", error);
+
+      if (error.status === 401) {
+        logout();
+        navigate("/login", { replace: true });
+      }
+    }
+  };
+
+  if (import.meta.env.DEV) {
+    console.log(user);
+  }
 
   return (
     <div className={`flex min-h-screen ${theme.name}`}>
@@ -83,19 +107,23 @@ function MainLayout(props) {
               ))}
             </div>
           </div>
-          <NavLink to="/login" className="block">
+          <button
+            type="button"
+            className="block w-full text-left"
+            onClick={handleLogout}
+          >
             <div className="flex w-full rounded-md bg-special-bg3 px-4 py-3 text-white">
               <div className="mx-auto text-primary sm:mx-0">
                 <Icon.Logout size={20} aria-hidden="true" />
               </div>
               <div className="ms-3 hidden sm:block">Logout</div>
             </div>
-          </NavLink>
+          </button>
           <div className="my-10 border-b border-special-bg" />
           <div className="flex items-center justify-between sm:-mx-7 sm:grid sm:grid-cols-[36px_minmax(0,1fr)_24px] sm:gap-2">
             <div>Avatar</div>
             <div className="hidden sm:block">
-              <div>Username</div>
+              <div>{user?.name ?? "User"}</div>
               <div>View Profile</div>
             </div>
             <div className="hidden justify-end sm:flex">
@@ -109,7 +137,7 @@ function MainLayout(props) {
         <header className="flex items-center justify-between border-b border-gray-05 px-6 py-7">
           <div className="flex items-center">
             <div className="me-6 text-2xl font-bold text-defaultBlack">
-              Username
+              {user?.name ?? "User"}
             </div>
             <div className="flex items-center text-gray-03">
               <Icon.ChevronRight size={20} aria-hidden="true" />

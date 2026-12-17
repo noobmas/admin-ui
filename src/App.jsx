@@ -1,17 +1,39 @@
 import "./App.css";
-import { createBrowserRouter, Link, RouterProvider, useNavigate } from "react-router-dom";
-import { useMemo } from "react";
+import PropTypes from "prop-types";
+import {
+  createBrowserRouter,
+  Link,
+  Navigate,
+  RouterProvider,
+  useNavigate,
+} from "react-router-dom";
+import { useContext, useMemo } from "react";
 import PageDashboard from "./latihan/pages/PageDashboard.jsx";
 import PageLogin from "./latihan/pages/PageLogin.jsx";
 import PageRegister from "./latihan/pages/PageRegister.jsx";
 import BalancePage from "./latihan/pages/balance.jsx";
 import Parent from "./latihan/Parent.jsx";
+import { AuthContext } from "./context/authContext.jsx";
 
-function LoginRoute() {
-  const navigate = useNavigate();
+function RequireAuth({ children }) {
+  const { user } = useContext(AuthContext);
 
-  return <PageLogin onRegister={() => navigate("/register")} />;
+  return user ? children : <Navigate to="/login" replace />;
 }
+
+RequireAuth.propTypes = {
+  children: PropTypes.node.isRequired,
+};
+
+function NotRequireAuth({ children }) {
+  const { user } = useContext(AuthContext);
+
+  return user ? <Navigate to="/" replace /> : children;
+}
+
+NotRequireAuth.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
 function RegisterRoute() {
   const navigate = useNavigate();
@@ -39,12 +61,37 @@ function App() {
       createBrowserRouter([
         {
           path: "/",
-          element: <PageDashboard />,
+          element: (
+            <RequireAuth>
+              <PageDashboard />
+            </RequireAuth>
+          ),
           errorElement: <ErrorPage />,
         },
-        { path: "/login", element: <LoginRoute /> },
-        { path: "/register", element: <RegisterRoute /> },
-        { path: "/balance", element: <BalancePage /> },
+        {
+          path: "/login",
+          element: (
+            <NotRequireAuth>
+              <PageLogin />
+            </NotRequireAuth>
+          ),
+        },
+        {
+          path: "/register",
+          element: (
+            <NotRequireAuth>
+              <RegisterRoute />
+            </NotRequireAuth>
+          ),
+        },
+        {
+          path: "/balance",
+          element: (
+            <RequireAuth>
+              <BalancePage />
+            </RequireAuth>
+          ),
+        },
         { path: "/context", element: <Parent /> },
         { path: "*", element: <ErrorPage /> },
       ]),

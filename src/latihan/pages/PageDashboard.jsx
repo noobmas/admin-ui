@@ -1,3 +1,4 @@
+import { useCallback, useContext, useEffect, useState } from "react";
 import MainLayout from "../../components/Layouts/MainLayout";
 import CardBalance from "../../components/Fragments/CardBalance";
 import CardGoal from "../../components/Fragments/CardGoal";
@@ -10,11 +11,37 @@ import {
   bills,
   expensesBreakdowns,
   expensesStatistics,
-  goals,
+  goals as sampleGoals,
   transactions,
 } from "../../data";
+import { goalService } from "../../services/dataservice.jsx";
+import { AuthContext } from "../../context/authContext.jsx";
 
 function PageDashboard() {
+  const [goals, setGoals] = useState({});
+  const { logout } = useContext(AuthContext);
+
+  const fetchGoals = useCallback(async () => {
+    try {
+      const data = await goalService();
+      setGoals(data);
+    } catch (error) {
+      console.error("Gagal mengambil data goals:", error);
+
+      if (error.status === 401) {
+        logout();
+      }
+    }
+  }, [logout]);
+
+  useEffect(() => {
+    fetchGoals();
+  }, [fetchGoals]);
+
+  if (import.meta.env.DEV) {
+    console.log(goals);
+  }
+
   console.log("Transactions:", transactions);
 
   return (
@@ -24,7 +51,7 @@ function PageDashboard() {
           <CardBalance data={balances} />
         </div>
         <div className="sm:col-span-7">
-          <CardGoal data={goals} />
+          <CardGoal data={sampleGoals} />
         </div>
         <div className="sm:col-span-6">
           <CardUpcomingBill bills={bills} />
