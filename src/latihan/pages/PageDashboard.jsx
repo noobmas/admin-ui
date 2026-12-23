@@ -11,15 +11,24 @@ import {
   bills,
   expensesBreakdowns,
   expensesStatistics,
-  goals as sampleGoals,
   transactions,
 } from "../../data";
 import { goalService } from "../../services/dataservice.jsx";
 import { AuthContext } from "../../context/authContext.jsx";
+import AppSnackbar from "../../components/Elements/AppSnackbar.jsx";
 
 function PageDashboard() {
   const [goals, setGoals] = useState({});
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
   const { logout } = useContext(AuthContext);
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
 
   const fetchGoals = useCallback(async () => {
     try {
@@ -27,8 +36,13 @@ function PageDashboard() {
       setGoals(data);
     } catch (error) {
       console.error("Gagal mengambil data goals:", error);
+      setSnackbar({
+        open: true,
+        message: error?.msg ?? error?.message ?? "Gagal mengambil data goals.",
+        severity: "error",
+      });
 
-      if (error.status === 401) {
+      if (error?.status === 401) {
         logout();
       }
     }
@@ -51,7 +65,7 @@ function PageDashboard() {
           <CardBalance data={balances} />
         </div>
         <div className="sm:col-span-7">
-          <CardGoal data={sampleGoals} />
+          <CardGoal data={goals} />
         </div>
         <div className="sm:col-span-6">
           <CardUpcomingBill bills={bills} />
@@ -66,6 +80,12 @@ function PageDashboard() {
           <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </div>
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
+      />
     </MainLayout>
   );
 }

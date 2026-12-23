@@ -1,4 +1,3 @@
-import React from "react";
 import AuthLayout from "../../components/Layouts/AuthLayout";
 import FormSignIn from "../../components/Fragments/FormSignIn";
 import { loginService } from "../../services/authService";
@@ -17,7 +16,7 @@ function SignIn() {
     return (
         <>
           <AuthLayout>
-            <FormSignIn onLogin={handleLogin} />
+            <FormSignIn onSubmit={handleLogin} />
           </AuthLayout>
         </>
     );

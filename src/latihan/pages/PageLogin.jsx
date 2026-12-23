@@ -3,15 +3,24 @@ import AuthLayout from "../../components/Layouts/AuthLayout.jsx";
 import OrganismLoginPanel from "../organisms/OrganismLoginPanel";
 import { loginService } from "../../services/authService.jsx";
 import { AuthContext } from "../../context/authContext.jsx";
+import AppSnackbar from "../../components/Elements/AppSnackbar.jsx";
 
 const PageLogin = () => {
   const { login } = useContext(AuthContext);
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success",
+  });
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((prev) => ({ ...prev, open: false }));
+  };
 
   const handleLogin = async (email, password) => {
     setIsLoading(true);
-    setErrorMessage("");
+    setSnackbar((prev) => ({ ...prev, open: false }));
 
     try {
       const response = await loginService(email, password);
@@ -34,7 +43,7 @@ const PageLogin = () => {
         error?.msg ??
         error?.message ??
         "Login gagal. Periksa email dan password.";
-      setErrorMessage(message);
+      setSnackbar({ open: true, message, severity: "error" });
 
       if (import.meta.env.DEV) {
         console.error(message);
@@ -49,7 +58,12 @@ const PageLogin = () => {
       <OrganismLoginPanel
         onSubmit={handleLogin}
         isLoading={isLoading}
-        errorMessage={errorMessage}
+      />
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
       />
     </AuthLayout>
   );

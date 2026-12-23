@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 
 function Logo({ variant = "primary" }) {
   const variantClasses = {
-    primary: "text-primary text-4xl",
+    primary: "text-primary text-4xl animate-bounce",
     secondary: "text-primary text-sm sm:text-2xl",
   };
 

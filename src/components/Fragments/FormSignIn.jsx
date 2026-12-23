@@ -1,94 +1,105 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import Button from "../Elements/Button";
+import CheckBox from "../Elements/CheckBox";
+import LabeledInput from "../Elements/LabeledInput";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import * as Yup from "yup";
 
-function FormSignIn({ onSubmit, isLoading = false, errorMessage = "" }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+const SignInSchema = Yup.object().shape({
+  email: Yup.string().email("Email tidak valid").required("Email wajib diisi"),
+  password: Yup.string().required("Password wajib diisi"),
+});
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    if (import.meta.env.DEV) {
-      console.log(email + password);
-    }
-    onSubmit(email, password);
-  };
-
-  const handleEmailChange = (event) => {
-    const value = event.target.value;
-    setEmail(value);
-
-    if (import.meta.env.DEV) {
-      console.log("Email:", value);
-    }
-  };
-
-  const handlePasswordChange = (event) => {
-    const value = event.target.value;
-    setPassword(value);
-
-    if (import.meta.env.DEV) {
-      console.log("Password:", value);
-    }
-  };
-
+function FormSignIn({ onSubmit, isLoading = false }) {
   return (
     <>
       {/* form start */}
-      <div className="mt-16">
-        <form onSubmit={handleSubmit}>
-          <div className="mb-6">
-            <label htmlFor="email" className="mb-2 block text-sm">
-              Email Address
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="hello@example.com"
-              name="email"
-              autoComplete="email"
-              value={email}
-              onChange={handleEmailChange}
-              className="w-full rounded-md border border-gray-03 py-3 pl-4 text-sm text-gray-01 focus:border-black focus:outline-none focus:ring-0"
-              required
-            />
+      <Formik
+        initialValues={{
+          email: "",
+          password: "",
+          status: false,
+        }}
+        validationSchema={SignInSchema}
+        onSubmit={async (values, { setSubmitting }) => {
+          try {
+            await onSubmit(values.email, values.password);
+          } finally {
+            setSubmitting(false);
+          }
+        }}
+      >
+        {({ isSubmitting }) => (
+          <div className="mt-16">
+            <Form noValidate>
+              {/* EMAIL */}
+              <div className="mb-6">
+                <Field name="email">
+                  {({ field }) => (
+                    <LabeledInput
+                      {...field}
+                      id="email"
+                      type="email"
+                      label="Email Address"
+                      placeholder="hello@example.com"
+                      autoComplete="email"
+                      required
+                    />
+                  )}
+                </Field>
+                <ErrorMessage
+                  name="email"
+                  component="p"
+                  className="text-red-500 text-xs mt-1"
+                />
+              </div>
+              {/* PASSWORD */}
+              <div className="mb-6">
+                <Field name="password">
+                  {({ field }) => (
+                    <LabeledInput
+                      {...field}
+                      id="password"
+                      type="password"
+                      label="Password"
+                      placeholder="●●●●●●●●●●●●●●"
+                      autoComplete="current-password"
+                      required
+                    />
+                  )}
+                </Field>
+                <ErrorMessage
+                  name="password"
+                  component="p"
+                  className="text-red-500 text-xs mt-1"
+                />
+              </div>
+              {/* CHECKBOX */}
+              <div className="mb-3">
+                <Field name="status">
+                  {({ field }) => (
+                    <CheckBox
+                      {...field}
+                      id="status"
+                      type="checkbox"
+                      checked={field.value}
+                      label="Keep me signed in"
+                    />
+                  )}
+                </Field>
+              </div>
+              <Button
+                type="submit"
+                disabled={isLoading || isSubmitting}
+                className="font-semibold disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
+              >
+                {isLoading || isSubmitting ? "Loading…" : "Login"}
+              </Button>
+            </Form>
           </div>
-          <div className="mb-6">
-            <label htmlFor="password" className="mb-2 block text-sm">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              placeholder="123456"
-              name="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={handlePasswordChange}
-              className="w-full rounded-md border border-gray-03 py-3 pl-4 text-sm text-gray-01 focus:border-black focus:outline-none focus:ring-0"
-              required
-            />
-          </div>
-          <div className="mb-5">
-            <label htmlFor="status" className="flex items-center gap-2 text-sm">
-              <input id="status" type="checkbox" name="status" className="accent-primary" />
-              Keep me signed in
-            </label>
-          </div>
-          {errorMessage && (
-            <p className="mb-4 text-sm text-red-600" role="alert">
-              {errorMessage}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full rounded-md bg-primary px-8 py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isLoading ? "Signing in..." : "Login"}
-          </button>
-        </form>
-      </div>
+        )}
+      </Formik>
       {/* form end */}
 
       {/* divider start */}
@@ -101,9 +112,9 @@ function FormSignIn({ onSubmit, isLoading = false, errorMessage = "" }) {
 
       {/* sign in with google start */}
       <div className="mb-8">
-        <button
+        <Button
           type="button"
-          className="w-full rounded-md bg-gray-06 px-8 py-3 text-gray-01"
+          variant="secondary"
         >
           <span className="flex items-center justify-center gap-2">
             <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 0 48 48">
@@ -114,7 +125,7 @@ function FormSignIn({ onSubmit, isLoading = false, errorMessage = "" }) {
             </svg>
             Continue with Google
           </span>
-        </button>
+        </Button>
       </div>
       {/* sign in with google end */}
 
@@ -132,7 +143,6 @@ function FormSignIn({ onSubmit, isLoading = false, errorMessage = "" }) {
 FormSignIn.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   isLoading: PropTypes.bool,
-  errorMessage: PropTypes.string,
 };
 
 export default FormSignIn;
