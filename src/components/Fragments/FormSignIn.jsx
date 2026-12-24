@@ -63,7 +63,7 @@ function FormSignIn({ onSubmit, isLoading = false }) {
                       id="password"
                       type="password"
                       label="Password"
-                      placeholder="●●●●●●●●●●●●●●"
+                      placeholder="*************"
                       autoComplete="current-password"
                       required
                     />

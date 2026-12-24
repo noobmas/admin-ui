@@ -35,4 +35,13 @@ export default [
       ],
     },
   },
+  {
+    files: ['cypress/e2e/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.mocha,
+        cy: 'readonly',
+      },
+    },
+  },
 ]
